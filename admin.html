@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - WolfCloud</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">Wolf<span>Cloud</span></a>
+    <nav>
+      <a href="/dashboard">Painel</a>
+      <a class="active" href="/admin">Administração</a>
+    </nav>
+    <a class="logout" href="/logout">Sair</a>
+  </aside>
+  <main class="dashboard-main">
+    <header><div><p>Área administrativa</p><h1>Gerenciamento</h1></div></header>
+    <section class="stats">
+      <article><span>Usuários</span><strong>{{ users|length }}</strong></article>
+      <article><span>Bots</span><strong>{{ bots|length }}</strong></article>
+    </section>
+    <section class="bot-panel">
+      <div class="panel-heading"><h2>Usuários</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th></tr></thead>
+          <tbody>
+          {% for user in users %}
+            <tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

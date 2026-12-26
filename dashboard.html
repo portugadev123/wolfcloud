@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - WolfCloud</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">Wolf<span>Cloud</span></a>
+    <nav>
+      <a class="active" href="/dashboard">Visão geral</a>
+      <a href="/dashboard#bots">Meus bots</a>
+    </nav>
+    <a class="logout" href="/logout">Sair</a>
+  </aside>
+  <main class="dashboard-main">
+    <header>
+      <div>
+        <p>Bem-vindo(a)</p>
+        <h1>{{ name }}</h1>
+      </div>
+      <button class="button" id="new-bot-button">Novo bot</button>
+    </header>
+
+    <section class="stats">
+      <article><span>Total de bots</span><strong id="bot-count">{{ bots|length }}</strong></article>
+      <article><span>Online</span><strong id="online-count">{{ bots|selectattr("status", "equalto", "running")|list|length }}</strong></article>
+      <article><span>Offline</span><strong id="offline-count">{{ bots|selectattr("status", "equalto", "stopped")|list|length }}</strong></article>
+    </section>
+
+    <section class="bot-panel" id="bots">
+      <div class="panel-heading">
+        <h2>Meus bots</h2>
+      </div>
+      <div class="bot-list" id="bot-list">
+        {% for bot in bots %}
+        <article class="bot-row" data-bot-id="{{ bot.id }}">
+          <div class="bot-info">
+            <div class="bot-avatar">{{ bot.name[0]|upper }}</div>
+            <div><strong>{{ bot.name }}</strong><span class="status {{ bot.status }}">{{ "Online" if bot.status == "running" else "Offline" }}</span></div>
+          </div>
+          <div class="bot-actions">
+            <button class="toggle-button" data-status="{{ "stopped" if bot.status == "running" else "running" }}">{{ "Parar" if bot.status == "running" else "Iniciar" }}</button>
+            <button class="delete-button">Excluir</button>
+          </div>
+        </article>
+        {% else %}
+        <p class="empty-state">Nenhum bot criado ainda.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <dialog id="bot-dialog">
+    <form id="bot-form" method="dialog">
+      <h2>Criar novo bot</h2>
+      <label>Nome do bot
+        <input id="bot-name" name="name" required maxlength="50">
+      </label>
+      <p class="form-error" id="bot-error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-bot">Cancelar</button>
+        <button class="button" type="submit">Criar bot</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
